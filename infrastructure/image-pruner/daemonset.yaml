@@ -36,7 +36,9 @@ spec:
                 used=$(df --output=pcent / | tail -1 | tr -dc '0-9')
                 if [ "$used" -ge "$GC_THRESHOLD" ]; then
                   echo "disk usage ${used}% >= ${GC_THRESHOLD}%, pruning unused images"
-                  crictl -r "$CRI_ENDPOINT" --timeout 10m rmi --prune || true
+                  if ! crictl --config /dev/null -r "$CRI_ENDPOINT" --timeout 10m rmi --prune; then
+                    echo "image pruning failed" >&2
+                  fi
                   df -h / | tail -1
                 else
                   echo "disk usage ${used}% < ${GC_THRESHOLD}%, skipping prune"
