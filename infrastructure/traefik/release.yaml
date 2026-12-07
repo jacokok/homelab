@@ -32,9 +32,9 @@ spec:
         operator: "Exists"
         effect: "NoSchedule"
     service:
-      type: LoadBalancer
-      ipFamilyPolicy: "PreferDualStack"
       spec:
+        type: LoadBalancer
+        ipFamilyPolicy: "PreferDualStack"
         externalTrafficPolicy: Local
     ports:
       web:
