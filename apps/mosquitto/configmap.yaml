@@ -3,19 +3,19 @@ kind: ConfigMap
 metadata:
     name: mosquitto-config
 data:
-    mosquitto.conf: ENC[AES256_GCM,data:GklMymuxIe1mbJkx1xIe2iltI/g+dtF74Z6JrcxCrmbXWOfBewOBuRWNpNdMWcU9h54Mu1fJD6Ieg+V5OEnWcbeoasxMdnCTIx5pBshYcWPLEgW+xbutAi/2YYNk69hT+mcn2M1aBXeGe5HoDwSgGr0G2F25DKtPZQ7KfQBfdj3HEjeqUdIf6UTYDiow5oiXh55f2JozKDbybyh0AE+FRYnWSru0TEYF+w96bsXRbgIa4neQFPysbtVqhfpb5BCpvuHaZrXUjOl3Gf5rOCBtNz/wy8NMImgrvTLpGr1ces7d69FJkGoHgbZ8MAc5ycUrv34I6dNQXMpm0k1nu8CDhgXjp76KcUaBvZfjhfMo97WU1xLiBNRq7NwOAw4lcz7eEwEGjWeWbmm3D1F4ycdiKrm9m9l/myFy7h6WBpiHBi5boFXbChBMWsW+sceiy804B/DGDED0pEnfC4ybxkSirXeQrqJCKWCZBSs/,iv:5WmzuczgXKB5iZWmuJAiO6UkKAAvbIW72PgLRC9Ph9Q=,tag:HvCWTcv3Pa6G4o5/pT/wIA==,type:str]
+    mosquitto.conf: ENC[AES256_GCM,data:EDVMZCk7WDNLwhEBoj6M5cQJ7I5oN+LadOXH71TuUXS3rSzu4qrfTwr/hRYKL2vWm3Ey1PPu/Xl2SvdmY1ZiCCBuoEOv6Y/Ut6f4ZtM+OtOlI20ClILcU1KFQdtrAnHrxKMUBW8ePzNo38+/jjxjnJdQ/dNw25WoCXm1QMappWe+8kQzHKJGwDkIVqkThN/pL4vYyPGlYEQgwQlgQMHmlfRtVp7b+NmI34ZayyCV2ydYZW8=,iv:mbRKBWc+03DSez3lOttbTq/KvTMZ1a6Wq8XVkYSnfSE=,tag:mPsAAPV8YmRfQAd4Tny52g==,type:str]
 sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBxT0NtTHlXak5OcmJ2VCth
-            N2pncGtXWFpCSXNNOGIya0NKYU1mVTA0T2g0CitFQXRBNXFUNVBYTit1Y0JwQllE
-            OUdXTmZjbTZHUmpValgxVVFhYTMvK00KLS0tIFJ5OFdBeTlJN2tZaU9MMGM4aVVn
-            OExpZk5TWm1GZWNCYmJFclRyUk5OZjgK1/pXNd2O8H3FCbOTA/SDmAdeALwPCt4C
-            9ib5iEMgxYhnNaVZtNWy+mfyrvWogBM+hYQ6Eq9b8qPyn9okaYd4Jg==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBZSWUrdDJPUCtsZWl5TDZX
+            aCtGTkhZcW5OTkRmMjZYdWdZNElhSTlNSDBZCjNmd2JEL1NibnBaMlV5YXd6Z1RJ
+            QUVoSVh6eXdJUU13NHRqOXV3aXlLUHcKLS0tIDdxMnQwMTFSbWp6NW45MWRnZlV6
+            S1RhSGxMb2xJR0FraEdTRS81Ym1zb3MKOZI7vAD6mCSv9l/JdB6QLkl37oidw9gB
+            vSP5uQX/fLIusOuxzTsO8OXX0F0ejlWOLIIBd2NAw7SyVYFZwRHWuw==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1palh43zgjqhkankzl4gltrhvruyucfefph4tlzlp00t8kvp3xqaqkvxjul
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-08-18T09:13:28Z"
-    mac: ENC[AES256_GCM,data:8WcenGtdYzoGr+/VL4pmueyaQjZI42vWxs4zNAv/Kxpv5l30M0zBgO+6HzM0O/bkmIWnccPJYNFKmx3/YZN7z2FilN9G5kaE7SIwys0F1AK7MWJGk4kcP8UxQQS+q6PQB0MEy/ajMTaUcxKZOixtyQ5GhvuGNgc1bdMjR7M35Jo=,iv:PryDbcVXxpo2xg8VO/Pz0DO9l2q9Vn8W36Cqgarhy3I=,tag:2vZMK7N0FySoRfwW0Q3CnQ==,type:str]
+    lastmodified: "2026-12-07T11:58:21Z"
+    mac: ENC[AES256_GCM,data:pm5dh6/arFHxOcVdqWvizCocp9ZHT8f9RZ6+zmIUnjZPrXO4kfuDETGan9j7zdZEnIVoedm/xMyxMai7Z1YhBbNnd+jDuM09l2SWATcFkQ6lGvU2AVJ/bONYjKTo5HAZB17pnT6AIrz8T1xMOmAYDNNhG/sx9KKFkHL+dnU/jTM=,iv:vEy1YV6K1E8TM0vwcqzla+P2c87KVgkpAeuS5DhcHrc=,tag:ynYLwpLVpr+zjRzEVbcSeA==,type:str]
     version: 3.13.3
