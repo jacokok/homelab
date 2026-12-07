@@ -23,9 +23,12 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 128Mi
+              memory: 512Mi
             limits:
-              memory: 1Gi
+              memory: 2Gi
+          env:
+            - name: NODE_OPTIONS
+              value: "--max-old-space-size=1536"
           envFrom:
             - secretRef:
                 name: dbackup-env
