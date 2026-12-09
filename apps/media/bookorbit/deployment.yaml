@@ -39,7 +39,7 @@ spec:
             - name: TZ
               value: Africa/Johannesburg
             - name: LIBRARY_BROWSE_ROOT
-              value: /books
+              value: /
           startupProbe:
             httpGet:
               path: /api/v1/health
@@ -68,6 +68,9 @@ spec:
             - name: files
               mountPath: /books
               subPath: books
+            - name: files
+              mountPath: /audiobooks
+              subPath: audiobooks
       volumes:
         - name: data
           persistentVolumeClaim:
