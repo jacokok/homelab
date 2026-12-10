@@ -6,7 +6,9 @@
   ],
   "extends": ["config:recommended"],
   "rangeStrategy": "pin",
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "flux": {
     "managerFilePatterns": ["/\\.ya?ml$/"]
   },
