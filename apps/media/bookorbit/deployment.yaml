@@ -28,6 +28,13 @@ spec:
           env:
             - name: APP_URL
               value: https://bookorbit.doink.co.za
+            - name: READ_ALOUD_WORKER_URL
+              value: http://127.0.0.1:8787
+            - name: READ_ALOUD_WORKER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: bookorbit-worker-secret
+                  key: READ_ALOUD_WORKER_TOKEN
             - name: POSTGRES_HOST
               value: bookorbit-postgres
             - name: POSTGRES_USER
@@ -77,6 +84,43 @@ spec:
             - name: files
               mountPath: /audiobooks
               subPath: audiobooks
+        - name: read-aloud-worker
+          image: ghcr.io/bookorbit/bookorbit-read-aloud-worker:3.12.0
+          env:
+            - name: READ_ALOUD_WORKER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: bookorbit-worker-secret
+                  key: READ_ALOUD_WORKER_TOKEN
+            - name: READ_ALOUD_LIBRARY_ROOTS
+              value: /books
+            - name: READ_ALOUD_WORKER_HOST
+              value: 127.0.0.1
+          readinessProbe:
+            exec:
+              command:
+                - node
+                - -e
+                - >-
+                  fetch('http://127.0.0.1:8787/health',
+                  {headers:{authorization:'Bearer '+process.env.READ_ALOUD_WORKER_TOKEN}})
+                  .then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 3Gi
+          volumeMounts:
+            - name: data
+              mountPath: /data/read-aloud
+              subPath: read-aloud
+            - name: files
+              mountPath: /books
+              subPath: books
+              readOnly: true
       volumes:
         - name: data
           persistentVolumeClaim:
