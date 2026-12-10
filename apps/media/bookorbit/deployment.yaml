@@ -15,6 +15,8 @@ spec:
       labels:
         app: bookorbit
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: venus
       containers:
         - name: bookorbit
           image: ghcr.io/bookorbit/bookorbit:3.12.0
@@ -36,6 +38,8 @@ spec:
               value: "1000"
             - name: PGID
               value: "1000"
+            - name: BOOKORBIT_FIX_PERMISSIONS
+              value: "false"
             - name: TZ
               value: Africa/Johannesburg
             - name: LIBRARY_BROWSE_ROOT
@@ -65,6 +69,8 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /data
+            - name: downloads
+              mountPath: /data/downloads
             - name: files
               mountPath: /books
               subPath: books
@@ -74,7 +80,10 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: bookorbit-data
+            claimName: bookorbit-data-venus
+        - name: downloads
+          persistentVolumeClaim:
+            claimName: downloads
         - name: files
           persistentVolumeClaim:
             claimName: files
