@@ -19,7 +19,7 @@ spec:
       dnsPolicy: ClusterFirstWithHostNet
       containers:
         - name: esphome
-          image: docker.io/esphome/esphome:2026.11.2
+          image: docker.io/esphome/esphome:2026.11.3
           env:
             - name: ESPHOME_DEFAULT_COMPILE_PROCESS_LIMIT
               value: "1"
