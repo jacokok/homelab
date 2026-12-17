@@ -85,7 +85,7 @@ spec:
               mountPath: /audiobooks
               subPath: audiobooks
         - name: read-aloud-worker
-          image: ghcr.io/bookorbit/bookorbit-read-aloud-worker:3.12.0
+          image: ghcr.io/bookorbit/bookorbit-read-aloud-worker:3.13.0
           env:
             - name: READ_ALOUD_WORKER_TOKEN
               valueFrom:
